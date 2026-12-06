@@ -35,7 +35,23 @@
       "Development/test_whisper.py"
     ]
   ],
-  "ci_dependencies": [],
+  "ci_dependencies": [
+    {
+      "repository": "mortoize/GuildDKP-WOTLK",
+      "directory": "ElvUI_GuildDKP",
+      "commit": "504637f1a40500f2ddccb2a1c8650eba970f6834"
+    },
+    {
+      "repository": "mortoize/GRM-WOTLK",
+      "directory": "ElvUI_GRM",
+      "commit": "17e5b50c0e55ce5974b43545b5395df3b5e56292"
+    },
+    {
+      "repository": "mortoize/RaidCooldowns-WOTLK",
+      "directory": "Mortoizes_RaidCooldowns",
+      "commit": "b4eea6e32a8903a51cf6fdd6daa039cb992fad43"
+    }
+  ],
   "dependency_addons": [
     "ElvUI_GuildDKP",
     "ElvUI_GRM",
