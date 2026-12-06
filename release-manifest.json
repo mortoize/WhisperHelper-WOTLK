@@ -1,0 +1,45 @@
+{
+  "addon": "Mortoizes_WhisperHelper",
+  "repository": "mortoize/WhisperHelper-WOTLK",
+  "version": "0.1.0-RC2",
+  "previous_version": "0.1.0-RC1",
+  "roots": [
+    "Mortoizes_WhisperHelper"
+  ],
+  "main_toc": "Mortoizes_WhisperHelper/Mortoizes_WhisperHelper.toc",
+  "version_field": "Version",
+  "license_payload": "Mortoizes_WhisperHelper/LICENSE",
+  "asset_name": "WhisperHelper-WOTLK-{version}.zip",
+  "files": {
+    "Mortoizes_WhisperHelper/Core.lua": "Source/Mortoizes_WhisperHelper/Core.lua",
+    "Mortoizes_WhisperHelper/External.lua": "Source/Mortoizes_WhisperHelper/External.lua",
+    "Mortoizes_WhisperHelper/LICENSE": "LICENSE",
+    "Mortoizes_WhisperHelper/Libs/LibMortoizeWhisper-1.0/LICENSE.txt": "Source/Mortoizes_WhisperHelper/Libs/LibMortoizeWhisper-1.0/LICENSE.txt",
+    "Mortoizes_WhisperHelper/Libs/LibMortoizeWhisper-1.0/LibMortoizeWhisper-1.0.lua": "Source/Mortoizes_WhisperHelper/Libs/LibMortoizeWhisper-1.0/LibMortoizeWhisper-1.0.lua",
+    "Mortoizes_WhisperHelper/Mortoizes_WhisperHelper.toc": "Source/Mortoizes_WhisperHelper/Mortoizes_WhisperHelper.toc",
+    "Mortoizes_WhisperHelper/Options.lua": "Source/Mortoizes_WhisperHelper/Options.lua",
+    "Mortoizes_WhisperHelper/README.txt": "Source/Mortoizes_WhisperHelper/README.txt",
+    "Mortoizes_WhisperHelper/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+  },
+  "tests": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_publication.py"
+    ],
+    [
+      "Development/test_whisper.py"
+    ]
+  ],
+  "ci_dependencies": [],
+  "dependency_addons": [
+    "ElvUI_GuildDKP",
+    "ElvUI_GRM",
+    "Mortoizes_RaidCooldowns"
+  ],
+  "release_notes": "Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved."
+}

@@ -1,0 +1,97 @@
+local ADDON=...
+local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.1.0-RC2"}
+MortoizesWhisperHelper=H
+H.E=ElvUI and ElvUI[1]
+H.W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)
+H.title="Mortoize's |cffd7b56dWhisper|r|cff76b8e7Helper|r"
+H.gold,H.blue={215/255,181/255,109/255,1},{118/255,184/255,231/255,1}
+function H:T(en,hu) return self.W:T(en,hu) end
+function H:Print(text) if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(self.title..": "..tostring(text)) end end
+function H:Initialize()
+    if self.initialized or not self.W then return end
+    local db=MortoizesWhisperHelperDB
+    if type(db)~="table" then db={} end
+    self.readOnly=type(db.schema)=="number" and db.schema>1 or false
+    if self.readOnly then self.db={schema=1,language="huHU",publishInviteWord=false}
+    else
+        db.schema=1;db.language=db.language=="enUS" and "enUS" or "huHU"
+        db.publishInviteWord=db.publishInviteWord==true
+        MortoizesWhisperHelperDB=db;self.db=db
+    end
+    self.W.settings.language=self.db.language
+    self.W.settings.publishInviteWord=self.db.publishInviteWord
+    self.initialized=true
+    self:InstallOptions()
+end
+function H:Changed()
+    local E=self.E
+    if E and E.Libs and E.Libs.AceConfigRegistry then E.Libs.AceConfigRegistry:NotifyChange("ElvUI") end
+end
+function H:Open(page)
+    if not self.initialized then self:Initialize() end
+    if not self.initialized or not self.E then return end
+    if InCombatLockdown and InCombatLockdown() then
+        self.pendingPage=page or "catalogue"
+        self:Print(self:T("Configuration will open after combat.","A konfiguráció harc után nyílik meg."));return
+    end
+    self:InstallOptions()
+    local E=self.E
+    local dialog=E.Libs and E.Libs.AceConfigDialog
+    if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:ToggleOptionsUI() end
+    self:InstallOptions();dialog=E.Libs and E.Libs.AceConfigDialog
+    if dialog and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesWhisperHelper",page or "catalogue") end
+end
+function H:Catalogue()
+    local text={}
+    for _,id in ipairs(self.W:IDs()) do
+        local p=self.W.providers[id]
+        if p then
+            text[#text+1]="|cffd7b56d"..(p.module or id).."|r"
+            text[#text+1]=self.W:Preview(id,self.db.language)
+            if id=="grm" then text[#text+1]=self.W:Preview("grm profile",self.db.language) end
+        end
+    end
+    local result=table.concat(text,"\n\n")
+    local q=(self.search or ""):lower()
+    if q=="" then return result end
+    local found={}
+    for line in result:gmatch("[^\n]+") do if line:lower():find(q,1,true) then found[#found+1]=line end end
+    return #found>0 and table.concat(found,"\n") or self:T("No matches.","Nincs találat.")
+end
+function H:Guide(chapter)
+    local sections={
+        {self:T("Getting started","Kezdés"),self:T(
+            "Whisper ?help to a player running an integrated addon. ?help dkp lists DKP commands only. No addon is needed by the sender. The reply describes that receiver's current services.",
+            "Írj ?help whispert egy integrált addont használó játékosnak. A ?help dkp kizárólag DKP-parancsokat sorol. A kérdezőnél nem szükséges addon. A válasz az adott fogadó szolgáltatásait mutatja.")},
+        {self:T("Requests and results","Kérelmek és eredmények"),self:T(
+            "Main/alt and DKP-bank are different relationships. ?main only clarifies; ?grm main MainName and ?dkp link MainName submit different requests. Received means awaiting officer approval. No request is created by help or local preview.",
+            "A main/alt és a DKP-bank külön kapcsolat. A ?main csak pontosít; a ?grm main Mainnév és ?dkp link Mainnév két külön kérelem. A beérkezett kérelem officer jóváhagyására vár. A súgó és a helyi előnézet nem indít kérelmet.")},
+        {self:T("Invitations and interruptions","Meghívás és megszakítás"),self:T(
+            "AutoInvite must be started in MRC. Help does not start it. A stopped invitation attempt is not saved for later. Ask the organizer for a custom word. Reserved command words cannot start AutoInvite. Commands are complete, independent messages; there is no hidden numbered menu.",
+            "Az AutoInvite-ot az MRC-ben külön kell indítani. A súgó nem indítja el. Leállított állapotban a próbálkozás nem marad későbbi végrehajtásra. Egyedi meghívási szót a szervezőtől kérj. Foglalt parancsszóval az AutoInvite nem indítható. A parancsok teljes, önálló üzenetek; nincs rejtett számozott menü.")},
+        {self:T("Compatibility and privacy","Kompatibilitás és adatvédelem"),self:T(
+            "Update GuildDKP, GRM and MRC together and restart the entire client. The embedded motor also works without this configuration addon. Old local handlers cannot be disabled by a library alone. DKP balance reply formatting is retained. DBM and Cell are read-only help adapters; they keep their own rules. No private chat transcript is saved.",
+            "A GuildDKP, GRM és MRC együtt frissítendő, teljes kliensrestarttal. A beágyazott motor e konfigurációs addon nélkül is működik. Régi helyi kezelőt egy library önmagában nem kapcsol ki. A DKP-egyenlegválasz formátuma megmarad. A DBM és Cell csak olvasó súgóadapter, saját szabályaikkal. Privát whispernaplót nem mentünk.")}
+    }
+    local result={}
+    for i,section in ipairs(sections) do
+        if not chapter or chapter==i or (self.search or "")~="" then
+            local text=section[1].."\n"..section[2]
+            if (self.search or "")=="" or text:lower():find(self.search:lower(),1,true) then result[#result+1]=text end
+        end
+    end
+    return #result>0 and table.concat(result,"\n\n") or self:T("No matches.","Nincs találat.")
+end
+SLASH_MORTOIZESWHISPERHELPER1="/mwh"
+SlashCmdList.MORTOIZESWHISPERHELPER=function(text)
+    text=H.W and H.W:Trim(text) or ""
+    if text~="" and text~="help" then H.previewQuery=text end
+    H:Open(text=="help" and "help" or "catalogue")
+end
+H.frame=CreateFrame("Frame")
+for _,event in ipairs({"PLAYER_LOGIN","ADDON_LOADED","PLAYER_REGEN_ENABLED"}) do H.frame:RegisterEvent(event) end
+H.frame:SetScript("OnEvent",function(_,event,addon)
+    if event=="PLAYER_LOGIN" or event=="ADDON_LOADED" and addon==H.name and IsLoggedIn and IsLoggedIn() then H:Initialize()
+    elseif event=="ADDON_LOADED" and H.initialized then H:InstallOptions()
+    elseif event=="PLAYER_REGEN_ENABLED" and H.pendingPage then local page=H.pendingPage;H.pendingPage=nil;H:Open(page) end
+end)
