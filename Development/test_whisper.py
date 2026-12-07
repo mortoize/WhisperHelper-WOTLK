@@ -38,10 +38,24 @@ function M:InviteSenderAllowed()return true end
     for addon in order:
         v.execute(source(addon,LIB))
         v.execute(source(addon,'WhisperProvider.lua'),addon,v.globals().A)
-    v.execute('W=LibStub("LibMortoizeWhisper-1.0")')
+    v.execute('W=LibStub("LibMortoizeWhisper-1.0");W.settings.language="huHU"')
     return v
 
 def run():
+    v=vm()
+    check('all original locale suffixes select help without executing commands',"""
+local native=GetLocale;function GetLocale()return 'frFR'end
+W.settings.language='auto';assert(W:Language()=='frFR')
+W.settings.language='huHU';assert(W:Language()=='huHU')
+local provider=W.providers.dkp;local old=provider.help
+provider.help=function(ctx)Captured=ctx.language;return {'example'}end
+for _,code in ipairs({'enUS','huHU','deDE','frFR','esES','esMX','ruRU','koKR','zhCN','zhTW'})do
+ W:BuildHelp('dkp '..code,W:Context('Requester'));assert(Captured==code)
+end
+W:BuildHelp('dkp enGB',W:Context('Requester'));assert(Captured=='enUS')
+assert(Count(Book.linkRequests)==0 and Count(Guild.requestsV2)==0 and not Invites)
+provider.help=old;GetLocale=native
+""",v)
     v=vm()
     check('one library/frame for all load orders',"""
 assert(Count(W.providers)==3 and #Frames==1)

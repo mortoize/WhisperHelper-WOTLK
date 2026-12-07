@@ -126,7 +126,7 @@ function H:InstallOptions()
                 preview=section("Local preview; no chat is sent","Helyi előnézet; nem küld chatet",3,{
                     query={type="input",order=1,width="full",name=name("Help topic, for example dkp or grm profile","Súgótéma, például dkp vagy grm profile"),dialogControl=widgets and "MWHInput" or nil,
                         get=function() return H.previewQuery or "" end,set=function(_,v) H.previewQuery=H.W:Trim(v):gsub("^%?help%s*","");H:Changed() end},
-                    output={type="description",order=2,width="full",fontSize="medium",name=function() return H.W:Preview(H.previewQuery or "",H.db.language) end}
+                    output={type="description",order=2,width="full",fontSize="medium",name=function() return H.W:Preview(H.previewQuery or "",H.DocumentationLocale and H.DocumentationLocale:Language()or H.db.language) end}
                 })
             }},help=help
         }}

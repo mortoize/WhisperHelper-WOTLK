@@ -1,5 +1,5 @@
 local ADDON=...
-local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.1.0-RC2"}
+local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.0-RC4"}
 MortoizesWhisperHelper=H
 H.E=ElvUI and ElvUI[1]
 H.W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)
@@ -47,15 +47,17 @@ function H:Catalogue()
         local p=self.W.providers[id]
         if p then
             text[#text+1]="|cffd7b56d"..(p.module or id).."|r"
-            text[#text+1]=self.W:Preview(id,self.db.language)
-            if id=="grm" then text[#text+1]=self.W:Preview("grm profile",self.db.language) end
+            local language=self.DocumentationLocale and self.DocumentationLocale:Language()or self.db.language
+            text[#text+1]=self.W:Preview(id,language)
+            if id=="grm" then text[#text+1]=self.W:Preview("grm profile",language) end
         end
     end
     local result=table.concat(text,"\n\n")
-    local q=(self.search or ""):lower()
+    local locale=self.DocumentationLocale
+    local q=locale and locale:Fold(self.search or "")or(self.search or ""):lower()
     if q=="" then return result end
     local found={}
-    for line in result:gmatch("[^\n]+") do if line:lower():find(q,1,true) then found[#found+1]=line end end
+    for line in result:gmatch("[^\n]+") do if(locale and locale:Contains(line,q))or(not locale and line:lower():find(q,1,true))then found[#found+1]=line end end
     return #found>0 and table.concat(found,"\n") or self:T("No matches.","Nincs találat.")
 end
 function H:Guide(chapter)

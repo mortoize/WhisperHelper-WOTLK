@@ -1,6 +1,6 @@
 # Mortoizes_WhisperHelper — Français
 
-> Documentation de la version de développement locale `0.2.0-RC3`. Le programme publié reste `0.1.0-RC2` ; les nouvelles fonctions de langue et d’aide décrites ici ne sont pas encore incluses dans ce téléchargement.
+> Documentation de la version `0.2.0-RC4` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Commencer](chapter-1.md)
