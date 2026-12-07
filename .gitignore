@@ -7,6 +7,7 @@
 !/.github/workflows/
 !/Development/Fixtures/
 !/Source/Mortoizes_WhisperHelper/
+!/docs/branding/
 !/docs/deDE/
 !/docs/enUS/
 !/docs/esES/
@@ -30,6 +31,7 @@
 !/CHANGELOG.md
 !/CONTRIBUTING.md
 !/Development/Fixtures/LibStub.lua
+!/Development/Fixtures/libmortoizewhisper_v1.lua
 !/Development/Fixtures/mock335.lua
 !/Development/localization.py
 !/Development/publication.py
@@ -59,6 +61,12 @@
 !/docs/README.hu.md
 !/docs/README.md
 !/docs/TRANSLATING.md
+!/docs/branding/README.md
+!/docs/branding/emblem.svg
+!/docs/branding/logo-dark.png
+!/docs/branding/logo-dark.svg
+!/docs/branding/logo-light.png
+!/docs/branding/logo-light.svg
 !/docs/deDE/README.md
 !/docs/deDE/chapter-1.md
 !/docs/deDE/chapter-2.md
@@ -134,4 +142,3 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
-!/Development/Fixtures/libmortoizewhisper_v1.lua

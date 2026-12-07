@@ -1,6 +1,6 @@
 # WhisperHelper-WOTLK
 
-> A `0.2.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.2.0-RC5` verzió dokumentációja (RC előkiadás).
 
 Shared whisper command routing for Mortoize addon providers.
 
