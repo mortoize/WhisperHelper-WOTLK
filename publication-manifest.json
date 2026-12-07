@@ -12,6 +12,7 @@
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "Development/Fixtures/LibStub.lua",
+    "Development/Fixtures/libmortoizewhisper_v1.lua",
     "Development/Fixtures/mock335.lua",
     "Development/localization.py",
     "Development/publication.py",

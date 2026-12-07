@@ -134,3 +134,4 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+!/Development/Fixtures/libmortoizewhisper_v1.lua

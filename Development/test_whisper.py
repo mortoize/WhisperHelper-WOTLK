@@ -38,10 +38,41 @@ function M:InviteSenderAllowed()return true end
     for addon in order:
         v.execute(source(addon,LIB))
         v.execute(source(addon,'WhisperProvider.lua'),addon,v.globals().A)
+    # The standalone addon must upgrade libraries from older pinned providers.
+    v.execute(source('Mortoizes_WhisperHelper',LIB))
     v.execute('W=LibStub("LibMortoizeWhisper-1.0");W.settings.language="huHU"')
     return v
 
 def run():
+    # Real published v0.1.0-RC2 library minor1, not a synthetic stub.
+    legacy=(DEV/'Fixtures/libmortoizewhisper_v1.lua').read_text('utf-8-sig')
+    for legacy_first,name in [(True,'shared_library_upgrade_preserves_providers_queue_settings_and_frame'),
+                              (False,'older_copy_cannot_replace_the_new_language_api')]:
+        upgrade=LuaRuntime(unpack_returned_tuples=True)
+        upgrade.execute((DEV/'Fixtures/mock335.lua').read_text('utf-8'))
+        upgrade.execute(stub)
+        current=source('Mortoizes_WhisperHelper',LIB)
+        upgrade.execute(legacy if legacy_first else current)
+        upgrade.execute('''
+Saved=LibStub('LibMortoizeWhisper-1.0');SavedFrame=Saved.frame
+SavedQueue=Saved.queue;SavedSettings=Saved.settings;SavedLanguage=Saved.Language
+Saved.settings.language='ruRU';Saved.settings.publishInviteWord=true
+SavedProvider={id='legacy',apiVersion=1,module='Legacy',
+ status=function()return 'ready'end,help=function()return {'retained provider'}end}
+assert(Saved:RegisterProvider(SavedProvider))
+Saved.queue[1]={target='Requester',text='retained queue'}
+''')
+        upgrade.execute(current if legacy_first else legacy)
+        check(name,'''
+local W=LibStub('LibMortoizeWhisper-1.0')
+assert(W==Saved and W.frame==SavedFrame and #Frames==1)
+assert(W.settings==SavedSettings and W.settings.language=='ruRU' and W.settings.publishInviteWord==true)
+assert(W.queue==SavedQueue and #W.queue==1 and W.queue[1].text=='retained queue')
+assert(W.providers.legacy==SavedProvider and W:Preview('legacy','frFR')=='retained provider')
+assert(W:Language('enGB')=='enUS' and W:Context('Requester','frFR').language=='frFR')
+if SavedLanguage then assert(W.Language==SavedLanguage)end
+assert(#Sent==0 and Count(Book.linkRequests)==0 and Count(Guild.requestsV2)==0 and not Invites)
+''',upgrade)
     v=vm()
     check('all original locale suffixes select help without executing commands',"""
 local native=GetLocale;function GetLocale()return 'frFR'end
