@@ -61,3 +61,9 @@ Shared whisper registry, stable main/alt versus DKP-bank commands, bounded help
 transport, privacy-aware dynamic invite help and native ElvUI catalogue/preview.
 Read-only adapters cover the locally verified DBM/Cell versions.
 Offline evidence is recorded under Development/Release_20261204.
+
+## Additional release context moved from the README
+
+## Local 0.2.0-RC7 — guild performance (unpublished)
+
+Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks. Native startup/FPS/disconnect acceptance remains separate.
