@@ -20,6 +20,9 @@ function UnitInRaid() return false end
 function UnitInParty() return false end
 function IsIgnored() return false end
 function GetNumFriends() return 0 end
+function UnitIsInMyGuild(name)
+    for _,n in ipairs(GuildNames)do if n:lower()==name:lower()then return 1 end end
+end
 function GetNumGuildMembers() return #GuildNames end
 function GetGuildRosterInfo(i)
     local n=GuildNames[i];if n then return n,"Officer",1,80,"Paladin","Dalaran","",Notes[n:lower()],true end

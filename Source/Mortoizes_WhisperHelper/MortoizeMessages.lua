@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["Mortoizes_WhisperHelper_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite must be started in MRC. Help does not start it. A stopped invitation attempt is not saved for later. Ask the organizer for a custom word. Reserved command words cannot start AutoInvite. Commands are complete, independent messages; there is no hidden numbered menu.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Available services",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Cell keyword patterns; the original conditions apply. No automatic cast.",
@@ -53,8 +58,8 @@ L.catalogs["enUS"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": update/restart required for whisper integration.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Use ?help module [topic] [page].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Whisper ?help to a player running an integrated addon. ?help dkp lists DKP commands only. No addon is needed by the sender. The reply describes that receiver's current services.",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="Az AutoInvite-ot az MRC-ben külön kell indítani. A súgó nem indítja el. Leállított állapotban a próbálkozás nem marad későbbi végrehajtásra. Egyedi meghívási szót a szervezőtől kérj. Foglalt parancsszóval az AutoInvite nem indítható. A parancsok teljes, önálló üzenetek; nincs rejtett számozott menü.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Elérhető szolgáltatások",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Cell kulcsszóminták; az eredeti feltételek érvényesek. Nincs automatikus cast.",
@@ -107,8 +112,8 @@ L.catalogs["huHU"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": whisperintegrációhoz frissítés/teljes restart szükséges.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Használat: ?help modul [téma] [oldal].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Írj ?help whispert egy integrált addont használó játékosnak. A ?help dkp kizárólag DKP-parancsokat sorol. A kérdezőnél nem szükséges addon. A válasz az adott fogadó szolgáltatásait mutatja.",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite muss in MRC gestartet werden. Hilfe startet es nicht. Ein gestoppter Einladungsversuch wird nicht für später gespeichert. Fragen Sie den Organisator nach einem benutzerdefinierten Wort. Reservierte Befehlswörter können AutoInvite nicht starten. Befehle sind vollständige, unabhängige Nachrichten; es gibt kein verstecktes nummeriertes Menü.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Verfügbare Dienstleistungen",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Cell Keyword-Muster; die ursprünglichen Bedingungen gelten. Kein automatischer Gips.",
@@ -161,8 +166,8 @@ L.catalogs["deDE"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": update/restart für die Flüsterintegration erforderlich.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Verwenden Sie das Modul ?help [Thema] [Seite].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Flüstern Sie ?help an einen Spieler, der ein integriertes Addon ausführt. ?help dkp listet nur Befehle von DKP auf. Vom Absender wird kein Addon benötigt. Die Antwort beschreibt die aktuellen Dienste dieses Empfängers.",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite doit être démarré en MRC. L'aide ne commence pas.  Une tentative d'invitation arrêtée n'est pas sauvegardée plus tard.  Demandez à l'organisateur un mot personnalisé. Les mots de commande réservés ne peuvent pas démarrer AutoInvite. Les commandes sont des messages complets et indépendants; il n'y a pas de menu caché numéroté.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Services disponibles",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Mot-clé Cell; les conditions d'origine s'appliquent. Pas de lancer automatique.",
@@ -215,8 +220,8 @@ L.catalogs["frFR"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": mise à jour/restart nécessaire pour l'intégration de chuchot.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Utilisez le module ?help [topique] [page].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Whisper ?help à un joueur exécutant un addon intégré. ?help dkp liste uniquement les commandes DKP.  Aucun addon n'est nécessaire pour l'expéditeur. La réponse décrit les services actuels du récepteur.",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite debe comenzar en MRC. La ayuda no lo inicia. Un intento de invitación parado no se salva para más tarde. Pregúntele al organizador una palabra personalizada. Las palabras de comando reservadas no pueden iniciar AutoInvite. Los comandos son mensajes completos e independientes; no hay ningún menú numerado oculto.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Servicios disponibles",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Patrones de palabras clave Cell; las condiciones originales se aplican. No hay yeso automático.",
@@ -269,8 +274,8 @@ L.catalogs["esES"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": update/restart requerido para la integración de susurros.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Utilice el módulo ?help [topic] [page].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Whisper ?help a un jugador que ejecuta un addon integrado. ?help dkp lista comandos DKP solamente. El remitente necesita ningún addon. La respuesta describe los servicios actuales del receptor.",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite debe comenzar en MRC. La ayuda no lo inicia. Un intento de invitación parado no se salva para más tarde. Pregúntele al organizador una palabra personalizada. Las palabras de comando reservadas no pueden iniciar AutoInvite. Los comandos son mensajes completos e independientes; no hay ningún menú numerado oculto.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Servicios disponibles",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Patrones de palabras clave Cell; las condiciones originales se aplican. No hay yeso automático.",
@@ -323,8 +328,8 @@ L.catalogs["esMX"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": update/restart requerido para la integración de susurros.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Utilice el módulo ?help [topic] [page].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Whisper ?help a un jugador que ejecuta un addon integrado. ?help dkp lista comandos DKP solamente. El remitente necesita ningún addon. La respuesta describe los servicios actuales del receptor.",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite должен быть запущен в MRC. Помощь не начинается. Прекращенная попытка приглашения не сохраняется на потом. Попросите организатора заказать слово. Зарезервированные командные слова не могут запустить AutoInvite. Команды — это полные, независимые сообщения; нет скрытого нумерованного меню.",
  ["AVAILABLE_SERVICES_C4268CCD"]="Доступные услуги",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="шаблоны ключевых слов Cell; применяются исходные условия. Нет автоматического литья.",
@@ -377,8 +382,8 @@ L.catalogs["ruRU"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]="Обновление /restart, необходимое для интеграции шепотом.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="Используйте модуль ?help [тема] [страница].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Whisper ?help для игрока, использующего интегрированный аддон. ?help dkp содержит только команды DKP. Отправитель не нуждается в аддоне. В ответе описаны текущие услуги получателя.",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="AutoInvite는 MRC에서 시작되어야 합니다. 그것을 시작하지 않습니다. 종료된 초대 시도는 나중에 저장되지 않습니다. 사용자 정의 단어에 대한 주최자에게 문의하십시오. 명령 단어는 AutoInvite를 시작할 수 없습니다. 명령은 완전하고 독립적 인 메시지; 숨겨진 번호 메뉴가 없습니다.",
  ["AVAILABLE_SERVICES_C4268CCD"]="사용 가능한 서비스",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Cell 키워드 패턴; 원래 조건이 적용됩니다. 자동적인 던지기 없음.",
@@ -431,8 +436,8 @@ L.catalogs["koKR"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": whisper 통합에 필요한 update/restart.",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="?help 모듈을 사용 [topic] [page].",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="Whisper ?help는 통합 애드온을 실행하는 플레이어에게. ?help dkp는 DKP 명령만 나열합니다. addon는 sender에 의해 필요로 하지 않습니다. 응답은 수신기의 현재 서비스를 설명합니다.",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="自动邀请必须启动于 MRC。帮助不会启动它。停止的邀请尝试不会保存到以后。向组织者询问自定义单词。保留的命令单词不能启动自动Invite。命令是完整、独立的;没有隐藏的编号菜单。",
  ["AVAILABLE_SERVICES_C4268CCD"]="现有服务",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Cell 关键字模式; 适用原始条件。 不自动投影 。",
@@ -485,8 +490,8 @@ L.catalogs["zhCN"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": 更新/restart 需要低语融合。",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="使用 ?help 模块[专题][页]。",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="低声 ?help 给运行集成加通的玩家。 ?help dkp 列表 DKP 命令。发送者不需要加词。答复描述了接收器当前的服务。",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["AUTOINVITE_MUST_BE_STARTED_IN_MRC_HELP_DOES_NOT_STAR_6ADE06A2"]="自動邀請必須啟動於 MRC。幫助不會啟動它。停止的邀請嘗試不會儲存到以後。向組織者詢問自定義單詞。保留的命令單詞不能啟動自動Invite。命令是完整、獨立的;沒有隱藏的編號選單。",
  ["AVAILABLE_SERVICES_C4268CCD"]="現有服務",
  ["CELL_KEYWORD_PATTERNS_THE_ORIGINAL_CONDITIONS_APPLY_AE8C2945"]="Cell 關鍵字模式; 適用原始條件。 不自動投影 。",
@@ -539,7 +544,7 @@ L.catalogs["zhTW"]={
  ["UPDATE_RESTART_REQUIRED_FOR_WHISPER_INTEGRATION_FA69B707"]=": 更新/restart 需要低語融合。",
  ["USE_HELP_MODULE_TOPIC_PAGE_072E789C"]="使用 ?help 模組[專題][頁]。",
  ["WHISPER_HELP_TO_A_PLAYER_RUNNING_AN_INTEGRATED_ADDON_F223DED7"]="低聲 ?help 給執行整合加通的玩家。 ?help dkp 列表 DKP 命令。傳送者不需要加詞。答覆描述了接收器當前的服務。",
-}
+} end
 L.englishIndex={
  [" [stopped]"]="STOPPED_4F185B05",
  [" is not available here. Ask the current module operator."]="IS_NOT_AVAILABLE_HERE_ASK_THE_CURRENT_MODULE_OPERATO_234D2CD1",
