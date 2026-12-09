@@ -1,3 +1,3 @@
 # Совместимость и конфиденциальность
 
-Обновите GuildDKP, GRM и MRC вместе и перезапустите весь клиент. Встроенный двигатель также работает без этого аддона конфигурации. Старые местные обработчики не могут быть отключены только библиотекой. Сохраняется форматирование баланса DKP. DBM и Cell являются адаптерами только для чтения, они придерживаются своих собственных правил. Ни один частный чат транскрипт не сохраняется.
+Compatibility is based on provider ABI1 and optional capabilities, not equal addon RC labels. Each product can be updated independently. The selected embedded LibStub minor supplies one shared listener; restart the entire client after installing new addon files. Helper is optional; GRM, GuildDKP and MRC retain their own storage, permissions and native actions. No private whisper transcript is saved.

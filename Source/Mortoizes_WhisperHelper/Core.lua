@@ -1,9 +1,9 @@
 local ADDON=...
-local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.0-RC7"}
+local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.1"}
 MortoizesWhisperHelper=H
 H.E=ElvUI and ElvUI[1]
 H.W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)
-H.title="Mortoize's |cffd7b56dWhisper|r|cff76b8e7Helper|r"
+H.title="|cff76b8e7Mortoize's|r |cffd7b56dWhisperHelper|r"
 H.gold,H.blue={215/255,181/255,109/255,1},{118/255,184/255,231/255,1}
 function H:T(en,hu) return self.W:T(en,hu) end
 function H:Print(text) if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(self.title..": "..tostring(text)) end end
@@ -43,13 +43,12 @@ function H:Open(page)
 end
 function H:Catalogue()
     local text={}
-    for _,id in ipairs(self.W:IDs()) do
-        local p=self.W.providers[id]
+    for _,id in ipairs(self.W:IDs(true)) do
+        local p=self.W.HelpProvider and self.W:HelpProvider(id,self.W:Context(UnitName("player"),nil,true)) or self.W.providers[id]
         if p then
             text[#text+1]="|cffd7b56d"..(p.module or id).."|r"
             local language=self.DocumentationLocale and self.DocumentationLocale:Language()or self.db.language
-            text[#text+1]=self.W:Preview(id,language)
-            if id=="grm" then text[#text+1]=self.W:Preview("grm profile",language) end
+            text[#text+1]=self.W.Catalogue and self.W:Catalogue(id,language) or self.W:Preview(id,language)
         end
     end
     local result=table.concat(text,"\n\n")
@@ -63,8 +62,8 @@ end
 function H:Guide(chapter)
     local sections={
         {self:T("Getting started","Kezdés"),self:T(
-            "Whisper ?help to a player running an integrated addon. ?help dkp lists DKP commands only. No addon is needed by the sender. The reply describes that receiver's current services.",
-            "Írj ?help whispert egy integrált addont használó játékosnak. A ?help dkp kizárólag DKP-parancsokat sorol. A kérdezőnél nem szükséges addon. A válasz az adott fogadó szolgáltatásait mutatja.")},
+            "Whisper ?help to a player running an integrated addon. ?help dkp lists DKP commands. The sender needs no addon. Public command guides remain readable when a bridge is unavailable; execution availability is shown separately.",
+            "Írj ?help whispert egy integrált addont használó játékosnak. A ?help dkp a DKP-parancsokat sorolja. A kérdezőnél nem kell addon. A parancsleírás hiányzó bridge mellett is olvasható; a végrehajtás elérhetősége külön látszik.")},
         {self:T("Requests and results","Kérelmek és eredmények"),self:T(
             "Main/alt and DKP-bank are different relationships. ?main only clarifies; ?grm main MainName and ?dkp link MainName submit different requests. Received means awaiting officer approval. No request is created by help or local preview.",
             "A main/alt és a DKP-bank külön kapcsolat. A ?main csak pontosít; a ?grm main Mainnév és ?dkp link Mainnév két külön kérelem. A beérkezett kérelem officer jóváhagyására vár. A súgó és a helyi előnézet nem indít kérelmet.")},
@@ -72,8 +71,8 @@ function H:Guide(chapter)
             "AutoInvite must be started in MRC. Help does not start it. A stopped invitation attempt is not saved for later. Ask the organizer for a custom word. Reserved command words cannot start AutoInvite. Commands are complete, independent messages; there is no hidden numbered menu.",
             "Az AutoInvite-ot az MRC-ben külön kell indítani. A súgó nem indítja el. Leállított állapotban a próbálkozás nem marad későbbi végrehajtásra. Egyedi meghívási szót a szervezőtől kérj. Foglalt parancsszóval az AutoInvite nem indítható. A parancsok teljes, önálló üzenetek; nincs rejtett számozott menü.")},
         {self:T("Compatibility and privacy","Kompatibilitás és adatvédelem"),self:T(
-            "Update GuildDKP, GRM and MRC together and restart the entire client. The embedded motor also works without this configuration addon. Old local handlers cannot be disabled by a library alone. DKP balance reply formatting is retained. DBM and Cell are read-only help adapters; they keep their own rules. No private chat transcript is saved.",
-            "A GuildDKP, GRM és MRC együtt frissítendő, teljes kliensrestarttal. A beágyazott motor e konfigurációs addon nélkül is működik. Régi helyi kezelőt egy library önmagában nem kapcsol ki. A DKP-egyenlegválasz formátuma megmarad. A DBM és Cell csak olvasó súgóadapter, saját szabályaikkal. Privát whispernaplót nem mentünk.")}
+            "Compatibility uses provider ABI1 and optional capabilities, not equal addon RC labels. Products can be updated independently; restart the entire client after installing new files. The embedded motor works without Helper. DKP balance formatting is retained; DBM and Cell keep their own rules. No private chat transcript is saved.",
+            "A kompatibilitást a provider ABI1 és az opcionális képességek adják, nem azonos addon-RC címkék. A termékek külön frissíthetők; új fájlok telepítése után teljes kliensrestart kell. A beágyazott motor Helper nélkül is működik. A DKP-egyenlegválasz formátuma megmarad; a DBM és Cell saját szabályait követi. Privát whispernaplót nem mentünk.")}
     }
     local result={}
     for i,section in ipairs(sections) do
@@ -87,6 +86,7 @@ end
 SLASH_MORTOIZESWHISPERHELPER1="/mwh"
 SlashCmdList.MORTOIZESWHISPERHELPER=function(text)
     text=H.W and H.W:Trim(text) or ""
+    if text=="status" then H:Open("general");return end
     if text~="" and text~="help" then H.previewQuery=text end
     H:Open(text=="help" and "help" or "catalogue")
 end

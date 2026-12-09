@@ -29,6 +29,7 @@ def vm(order=('ElvUI_GuildDKP','ElvUI_GRM','Mortoizes_RaidCooldowns')):
     v.execute(stub)
     v.execute(source('ElvUI_GuildDKP','Queries.lua'),'ElvUI_GuildDKP',v.globals().A)
     v.execute(source('ElvUI_GRM','Modules/Requests.lua'))
+    v.execute(source('ElvUI_GRM','Modules/SpecModel.lua'))
     v.execute(source('Mortoizes_RaidCooldowns','Invitations.lua'))
     # Keep real invite message/permission entry points; mock only external group effects.
     v.execute('''local M=MortoizesRaidCooldowns
@@ -158,11 +159,11 @@ end
 assert(Count(Book.linkRequests)==0 and Count(Guild.requestsV2)==0)
 """,v)
     v=vm()
-    check('external requester cannot see GRM or private invite word',"""
+    check('public command help never reveals private invite word or submits a request',"""
 MortoizesRaidCooldowns.db.raidManagement.invites.password='PRIVATE_WORD'
 Event('CHAT_MSG_WHISPER','?help grm','Stranger');Drain()
 Event('CHAT_MSG_WHISPER','?help invite','Stranger');Drain()
-for _,s in ipairs(Sent)do assert(not s.text:find('PRIVATE_WORD',1,true) and not s.text:find('?grm main',1,true))end
+for _,s in ipairs(Sent)do assert(not s.text:find('PRIVATE_WORD',1,true))end
 assert(Count(Guild.requestsV2)==0)
 """,v)
     v=vm()
@@ -251,7 +252,7 @@ assert(nextPage)
 """,v)
     v=vm()
     check('known DBM status cannot become an AutoInvite password',"""
-Metadata['DBM-Core']='10.1.13_alpha';function IsAddOnLoaded(a)return a=='DBM-Core'end
+Metadata['DBM-Core']='independent-build';DBM={CHAT_MSG_WHISPER=function()end};function IsAddOnLoaded(a)return a=='DBM-Core'end
 assert(W:TokenConflict('status'))
 """,v)
     v=vm()
@@ -293,7 +294,7 @@ for _,row in ipairs(W.queue)do assert(row.kind~='help')end
 Drain();assert(Count(Guild.requestsV2)==1)
 """,v)
     v=vm()
-    v.execute('Metadata={["DBM-Core"]="10.1.13_alpha",Cell="r279-beta"};DBM={Options={AutoRespond=true}};CellDB={spellRequest={enabled=true,responseType="whisper",spells={{spellId=10060,keywords="Power Infusion"}}}};function IsAddOnLoaded()return true end;function UnitInRaid()return true end;MortoizesWhisperHelper={W=W}')
+    v.execute('Metadata={["DBM-Core"]="10.1.13_alpha",Cell="r279-beta"};DBM={Options={AutoRespond=true},CHAT_MSG_WHISPER=function()end};CellDB={spellRequest={enabled=true,responseType="whisper",spells={{spellId=10060,keywords="Power Infusion"}}}};function IsAddOnLoaded()return true end;function UnitInRaid()return true end;MortoizesWhisperHelper={W=W}')
     v.execute(source('Mortoizes_WhisperHelper','External.lua'))
     check('known DBM and Cell are read-only help adapters',"""
 Event('CHAT_MSG_WHISPER','?help dbm','Requester');Drain()
@@ -302,7 +303,11 @@ assert(Count(W.providers)==5 and not Invites and Count(Book.linkRequests)==0)
 local found=false;for _,r in ipairs(Sent)do if r.text:find('Power Infusion',1,true)then found=true end end;assert(found)
 Metadata.Cell='future';local before=#Sent
 Event('CHAT_MSG_WHISPER','?help cell','Requester');Drain()
-assert(#Sent==before+1 and not Sent[#Sent].text:find('Power Infusion',1,true))
+assert(#Sent>before and Sent[#Sent].text:find('Power Infusion',1,true))
+CellDB.spellRequest=nil;before=#Sent
+Event('CHAT_MSG_WHISPER','?help cell','Requester');Drain()
+assert(#Sent>before and #Sent<=before+3)
+for i=before+1,#Sent do assert(not Sent[i].text:find('Power Infusion',1,true))end
 """,v)
     # Reading every actual sent Lua string as UTF-8 would throw on a broken split.
     for _,row in v.globals().Sent.items():assert len(row['text'].encode('utf-8'))<=255

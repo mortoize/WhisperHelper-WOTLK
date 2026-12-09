@@ -1,4 +1,38 @@
+## 0.2.1 - 2026-12-09
+
+Stable release of the latest maintained 0.2.0-RC14 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
+## 0.2.0-RC14 - 2026-12-09
+
+Natural spec/gs/prof aliases create native profile requests. Space-separated spec + GS is accepted without dropping trailing input. Structured GRM help streams complete requested choices and examples; old explicit pages remain supported. Native Class, field, input length, approval and note-write checks remain authoritative.
+
+## 0.2.0-RC13 - 2026-12-09
+
+Readable one-module-per-line root help and actionable GRM examples. All own-Class specs and all professions appear on the first page. Bare commands return help before action permissions; sender eligibility is validated by native Requests, with stale roster distinguished from an outsider. Local diagnostics show actual public/officer-note API rights; native note-write guards remain unchanged.
+
+## 0.2.0-RC12 - 2026-12-09
+
+Public GRM/DKP/invite/DBM/Cell command guides remain available without a registered execution bridge. No self-suggesting help loop. Native provider recovery supersedes static help. Overview distinguishes documentation from execution; private invite/Cell words remain native.
+
+# 0.2.0-RC11 - Whisper help and bridge repair, 2026-12-09
+
+Expanded read-only whisper help, canonical GRM spec/profession input and lossless GS; bounded outcome send completion and recoverable diagnostics. ABI1 minor5 optional capabilities. Local candidate; native client/server acceptance pending.
+
+# 0.2.0-RC9 — local raid integration repair, 2026-12-09
+
+## 0.2.0-RC10 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+Use DBM/Cell capabilities instead of fixed release labels; distinguish pending/rights/provider failures. Shared ABI1 minor4 and candidate-scoped regression runner.
+
 # 0.2.0-RC7 — 2026-12-08, local only
+
+## 0.2.0-RC8 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
 
 Native original-client guild membership checks replace detailed roster walks for boolean questions. Shared Whisper library minor3 keeps group/friend paths and local-realm guards; no new mandatory addon dependency. Rank, level and note authorization paths retain their existing checks.
 

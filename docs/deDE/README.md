@@ -1,6 +1,6 @@
 # Mortoizes_WhisperHelper — Deutsch
 
-> Dokumentation für Version `0.2.0-RC5` (RC-Vorabversion).
+> Dokumentation für Version `0.2.1` (stabile Veröffentlichung).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Angefangen haben](chapter-1.md)

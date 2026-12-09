@@ -30,6 +30,15 @@
     },
     {
       "id": "localization"
+    },
+    {
+      "id": "commands-grm"
+    },
+    {
+      "id": "commands-providers"
+    },
+    {
+      "id": "troubleshooting"
     }
   ]
 }

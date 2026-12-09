@@ -15,6 +15,43 @@ def read_chapter(path):
  s=path.read_text('utf-8-sig').strip();title,sep,body=s.partition('\n')
  if not title.startswith('# ')or not sep or not body.strip():raise ValueError('Missing chapter content: '+str(path))
  return title[2:],body.strip()
+
+def whisper_help(root):
+ data=json.loads((root/'docs/whisper-help.json').read_text('utf-8'))
+ if data['schema']!=1:raise ValueError('Unsupported public whisper catalogue schema')
+ def lua(value):
+  if isinstance(value,str):return quote(value)
+  if isinstance(value,list):return '{'+','.join(lua(v)for v in value)+'}'
+  if isinstance(value,dict):return '{'+','.join('['+quote(k)+']='+lua(v)for k,v in sorted(value.items()))+'}'
+  raise ValueError('Unsupported public catalogue value')
+ for id,row in data['modules'].items():
+  if not re.fullmatch('[a-z]+',id):raise ValueError('Invalid help module')
+  for language in ['enUS','huHU']:
+   if not row['locales'][language].get(''):raise ValueError('Missing public root help')
+   for topic in row['catalogueTopics']:
+    if not row['locales'][language].get(topic):raise ValueError('Missing public help topic: '+id+'/'+topic)
+ return '''-- Generated from docs/whisper-help.json; run Development/localization.py.
+-- Public documentation only: no execution roots, private keywords or saved data.
+local W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)
+if not W or not W.RegisterHelp then return end
+local modules='''+lua(data['modules'])+'''
+for id,entry in pairs(modules) do
+ local row=entry
+ W:RegisterHelp({id=id,module=row.module,title=row.title,topics=row.topics,catalogueTopics=row.catalogueTopics,helpArguments=id=="grm",helpMode=row.helpMode,
+  help=function(ctx,topic,argument)
+   local texts=row.locales[ctx.language] or row.locales.enUS
+   topic=(row.topicAliases or {})[topic] or topic
+   local key=topic or ""
+   if argument then
+    if topic~="spec" then return {W:T("A Class argument is supported only by ?help grm spec Class.","Class-paraméter csak itt használható: ?help grm spec Class.",ctx.language)} end
+    local class=argument:lower():gsub("[%s_%-]","")
+    class=(row.classAliases or {})[class]
+    key=class and "spec "..class or "spec"
+   end
+   return texts[key] or {W:T("Topic not found. Use ","Nincs ilyen téma. Használd: ",ctx.language).."?help "..id}
+  end})
+end
+'''
 def compile_files(root=ROOT):
  catalog=json.loads((root/'docs/messages.json').read_text('utf-8'));index=json.loads((root/'docs/guide-index.json').read_text('utf-8'))
  if catalog['locales']!=LOCALES or index['locales']!=LOCALES:raise ValueError('Unsupported locale inventory')
@@ -50,6 +87,7 @@ def compile_files(root=ROOT):
    guide.append(' ['+quote(id)+']={title='+quote(title)+',text='+quote(render(body))+'},')
   guide.append('}')
  result={'MortoizeMessages.lua':'\n'.join(lines)+'\n','MortoizeGuide.lua':'\n'.join(guide)+'\n'}
+ if (root/'docs/whisper-help.json').exists():result['WhisperHelp.lua']=whisper_help(root)
  calendar=root/'docs/calendar.json'
  if calendar.exists():
   data=json.loads(calendar.read_text('utf-8'));extra=['-- Generated from docs/calendar.json.','local A=_G['+quote(data['target'])+'];if not A then return end']

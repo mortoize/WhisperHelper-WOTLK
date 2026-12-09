@@ -1,3 +1,3 @@
 # Kompatibilitás és adatvédelem
 
-A GuildDKP, GRM és MRC együtt frissítendő, teljes kliensrestarttal. A beágyazott motor e konfigurációs addon nélkül is működik. Régi helyi kezelőt egy library önmagában nem kapcsol ki. A DKP-egyenlegválasz formátuma megmarad. A DBM és Cell csak olvasó súgóadapter, saját szabályaikkal. Privát whispernaplót nem mentünk.
+A kompatibilitást a provider ABI1 és az opcionális képességek adják, nem azonos addon-RC címkék. Minden termék külön frissíthető. A kiválasztott embedded LibStub minor egy közös figyelőt működtet; új addonfájlok telepítése után teljes kliensrestart kell. A Helper opcionális; a GRM, GuildDKP és MRC saját tárat, jogokat és natív műveleteket kezel. Privát whispernaplót nem mentünk.

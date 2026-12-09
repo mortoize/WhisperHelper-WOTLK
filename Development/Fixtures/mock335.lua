@@ -64,7 +64,7 @@ A={version="test",settings={},Trim=Trim,Name=function(n)return n:lower()end,Char
 GRM335={Enabled=true,Version="test",Modules={},
     Util={Trim=Trim,Now=time,NormalizeName=function(n)return n:lower()end,DeepCopy=Copy,HashHex=function(v)return v end,PlayerName=function()return Me end,TableCount=Count},
     Store={GetGuild=function()return Guild end,NextRevision=function()return time()end},
-    Permissions={Can=function()return GRMCan end,Member=function(n) for _,v in ipairs(GuildNames)do if v:lower()==n:lower()then return {online=true} end end end,
+    Permissions={ready=true,Can=function()return GRMCan end,Member=function(n) for _,v in ipairs(GuildNames)do if v:lower()==n:lower()then return {online=true} end end end,
         PolicyValid=function()return true end,Policy=function()return {allowExternalRequests=false}end,guildKey="TestGuild"},
     Roster={ResolveCharacterKey=function()end},Profile={},Json={},Emit=function()end,Print=function()end}
 MortoizesRaidCooldowns={version="test",db={enabled=true,raidManagement={invites={password="+",whisper=true,guild=true,minimumLevel=1}}},autoInviteEnabled=false}

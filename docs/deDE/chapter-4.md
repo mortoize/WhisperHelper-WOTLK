@@ -1,3 +1,3 @@
 # Kompatibilität und Privatsphäre
 
-Aktualisieren Sie GuildDKP, GRM und MRC zusammen und starten Sie den gesamten Client neu. Der Embedded Motor funktioniert auch ohne dieses Konfigurations-Addon. Alte lokale Handler können nicht durch eine Bibliothek allein deaktiviert werden. Die Formatierung der DKP-Balance-Antwort bleibt erhalten. DBM und Cell sind schreibgeschützte Hilfeadapter; sie behalten ihre eigenen Regeln. Es wird kein privates chat-transkript gespeichert.
+Compatibility is based on provider ABI1 and optional capabilities, not equal addon RC labels. Each product can be updated independently. The selected embedded LibStub minor supplies one shared listener; restart the entire client after installing new addon files. Helper is optional; GRM, GuildDKP and MRC retain their own storage, permissions and native actions. No private whisper transcript is saved.

@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "note": "Public syntax only. Native providers own execution, current state and private keywords. Update with owner syntax changes.",
+  "modules": {
+    "grm": {
+      "module": "GRM",
+      "title": {
+        "huHU": "Main/alt és profil",
+        "enUS": "Main/alt and profile"
+      },
+      "topics": [
+        "main",
+        "profile",
+        "spec",
+        "prof",
+        "gs",
+        "examples",
+        "requests"
+      ],
+      "catalogueTopics": [
+        "main",
+        "profile",
+        "prof",
+        "gs",
+        "examples",
+        "requests",
+        "spec deathknight",
+        "spec druid",
+        "spec hunter",
+        "spec mage",
+        "spec paladin",
+        "spec priest",
+        "spec rogue",
+        "spec shaman",
+        "spec warlock",
+        "spec warrior"
+      ],
+      "locales": {
+        "enUS": {
+          "": [
+            "GRM - Main/alt, profile and requests",
+            "Set your main: ?grm main MainName. Remove the link: ?grm main none.",
+            "Submit a spec: ?help grm spec",
+            "Submit spec + GS: ?help grm profile",
+            "Submit professions: ?grm prof Eng JC. Submit GS only: ?grm gs 6400.",
+            "Choice lists: ?help grm spec; ?help grm prof. Main details: ?help grm main. Combined fields: ?help grm profile.",
+            "Every change needs officer approval. Help and empty commands do not submit requests."
+          ],
+          "main": [
+            "GRM - Main/alt",
+            "Link your character to a main: ?grm main MainName. Replace MainName with your main character's name.",
+            "Remove the link: ?grm main none.",
+            "DKP-bank is separate: ?dkp link MainName.",
+            "Result: an officer-approved request. The chosen main must be eligible. A sender outside the guild needs the receiver's explicit permission."
+          ],
+          "profile": [
+            "GRM - profile",
+            "Combined example: ?grm profile (Eng, JC)",
+            "Individual fields: ?grm gs 6400; ?grm prof Eng JC",
+            "Specs and GS may be separated by a space or comma. Omitted fields stay unchanged. Short form: ?profile ...",
+            "Clear manual data: ?grm profile clear. Detected talents, equipment and learned professions remain available.",
+            "Choices: ?help grm spec; ?help grm prof; ?help grm gs. Maximum 2 Builds, 2 professions, 100 input bytes and 31 bytes in the canonical Guild Note.",
+            "Result: a pending request, with no immediate note change. An officer approves the request."
+          ],
+          "spec": [
+            "GRM - Full spec list, by Class",
+            "Death Knight: BDK (Blood); FDK (Frost); UDK (Unholy)",
+            "Druid: Boomy (Balance); Feral (Feral Combat); Resto (Restoration); Cat (Feral Cat); Bear (Feral Bear)",
+            "Hunter: BM (Beast Mastery); MM (Marksmanship); SV (Survival)",
+            "Mage: Arc (Arcane); Fire; Frost",
+            "Paladin: Holy; Prot (Protection); Ret (Retribution)",
+            "Priest: Disc (Discipline); Holy; SH (Shadow)",
+            "Rogue: Assa (Assassination); Combat; Sub (Subtlety)",
+            "Shaman: Ele (Elemental); Enha (Enhancement); Resto (Restoration)",
+            "Warlock: Affli (Affliction); Demo (Demonology); Destro (Destruction)",
+            "Warrior: Arms; Fury; Prot (Protection)",
+            "Details for your character: ?help grm spec. Another Class: ?help grm spec warrior.",
+            "Submit a spec: ?grm spec Fury (Warrior example). Use a spec valid for your own Class."
+          ],
+          "prof": [
+            "GRM - Professions",
+            "Choices (token = profession):",
+            "Alch = Alchemy",
+            "BS = Blacksmithing",
+            "Ench = Enchanting",
+            "Eng = Engineering",
+            "Herb = Herbalism",
+            "Insc = Inscription",
+            "JC = Jewelcrafting",
+            "LW = Leatherworking",
+            "Mine = Mining",
+            "Skin = Skinning",
+            "Tail = Tailoring",
+            "Submit: ?grm prof Eng JC. Full names are accepted too: ?grm prof Engineering Jewelcrafting.",
+            "Choose at most two different professions. One value clears the second manual slot. Learned professions do not change; an officer approves the request."
+          ],
+          "gs": [
+            "GRM - GS (GearScore)",
+            "Submit GS only: ?grm gs 6400. Allowed: 1000-9999; 6.4k also means 6400.",
+            "Two Builds: ?grm gs 6400/5800. The first value belongs to Build 1, the second to Build 2.",
+            "Combined with a spec: ?help grm profile",
+            "Use a decimal point. GLS and iLvl are different values; this command accepts GS only. An officer approves submitted manual data."
+          ],
+          "examples": [
+            "GRM - Examples for your character",
+            "?grm profile (Eng, JC)",
+            "Profession pair: ?grm prof Eng JC",
+            "GS: ?grm gs 6400. Clear manual data: ?profile clear.",
+            "Each command is a separate whisper about the sending character. Use your own Class specs. Wait five seconds between requests; an officer approves changes."
+          ],
+          "requests": [
+            "GRM - Request results",
+            "Received/pending: waiting for officer approval. No profile, main/alt link or Guild Note has changed yet.",
+            "Applying/writing: execution or native note readback is pending.",
+            "Approved/rejected: final decision. Failed/review: contact the handling officer. Officer interface: /grm requests.",
+            "Duplicates stay one request. Native rights, verified Class and current note are checked before applying. A sent whisper is not a server delivery acknowledgement."
+          ],
+          "spec deathknight": [
+            "GRM - Death Knight specs",
+            "Choices:",
+            "  BDK (Blood)",
+            "  FDK (Frost)",
+            "  UDK (Unholy)",
+            "Submit spec only: ?grm spec UDK",
+            "Submit spec + GS: ?grm profile UDK 6400",
+            "Two Builds: ?grm profile BDK/FDK 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec druid": [
+            "GRM - Druid specs",
+            "Choices:",
+            "  Boomy (Balance)",
+            "  Feral (Feral Combat)",
+            "  Resto (Restoration)",
+            "  Cat (Feral Cat)",
+            "  Bear (Feral Bear)",
+            "Submit spec only: ?grm spec Boomy",
+            "Submit spec + GS: ?grm profile Boomy 6400",
+            "Two Builds: ?grm profile Boomy/Feral 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests.",
+            "Feral is the general tree; Cat and Bear select the role explicitly."
+          ],
+          "spec hunter": [
+            "GRM - Hunter specs",
+            "Choices:",
+            "  BM (Beast Mastery)",
+            "  MM (Marksmanship)",
+            "  SV (Survival)",
+            "Submit spec only: ?grm spec MM",
+            "Submit spec + GS: ?grm profile MM 6400",
+            "Two Builds: ?grm profile BM/MM 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec mage": [
+            "GRM - Mage specs",
+            "Choices:",
+            "  Arc (Arcane)",
+            "  Fire",
+            "  Frost",
+            "Submit spec only: ?grm spec Fire",
+            "Submit spec + GS: ?grm profile Fire 6400",
+            "Two Builds: ?grm profile Arc/Fire 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec paladin": [
+            "GRM - Paladin specs",
+            "Choices:",
+            "  Holy",
+            "  Prot (Protection)",
+            "  Ret (Retribution)",
+            "Submit spec only: ?grm spec Ret",
+            "Submit spec + GS: ?grm profile Ret 6400",
+            "Two Builds: ?grm profile Holy/Prot 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec priest": [
+            "GRM - Priest specs",
+            "Choices:",
+            "  Disc (Discipline)",
+            "  Holy",
+            "  SH (Shadow)",
+            "Submit spec only: ?grm spec Disc",
+            "Submit spec + GS: ?grm profile Disc 6400",
+            "Two Builds: ?grm profile Disc/Holy 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec rogue": [
+            "GRM - Rogue specs",
+            "Choices:",
+            "  Assa (Assassination)",
+            "  Combat",
+            "  Sub (Subtlety)",
+            "Submit spec only: ?grm spec Combat",
+            "Submit spec + GS: ?grm profile Combat 6400",
+            "Two Builds: ?grm profile Assa/Combat 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec shaman": [
+            "GRM - Shaman specs",
+            "Choices:",
+            "  Ele (Elemental)",
+            "  Enha (Enhancement)",
+            "  Resto (Restoration)",
+            "Submit spec only: ?grm spec Enha",
+            "Submit spec + GS: ?grm profile Enha 6400",
+            "Two Builds: ?grm profile Ele/Enha 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec warlock": [
+            "GRM - Warlock specs",
+            "Choices:",
+            "  Affli (Affliction)",
+            "  Demo (Demonology)",
+            "  Destro (Destruction)",
+            "Submit spec only: ?grm spec Affli",
+            "Submit spec + GS: ?grm profile Affli 6400",
+            "Two Builds: ?grm profile Affli/Demo 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ],
+          "spec warrior": [
+            "GRM - Warrior specs",
+            "Choices:",
+            "  Arms",
+            "  Fury",
+            "  Prot (Protection)",
+            "Submit spec only: ?grm spec Fury",
+            "Submit spec + GS: ?grm profile Fury 6400",
+            "Two Builds: ?grm profile Arms/Fury 6400/5800",
+            "Build 1/2 follow talent-group positions, not MS/OS. An officer approves submitted requests."
+          ]
+        },
+        "huHU": {
+          "": [
+            "GRM - Main/alt, profil és kérelmek",
+            "Main megadása: ?grm main MainNeve. Kapcsolat bontása: ?grm main none.",
+            "Spec beküldése: ?help grm spec",
+            "Spec + GS beküldése: ?help grm profile",
+            "Szakmák beküldése: ?grm prof Eng JC. Csak GS: ?grm gs 6400.",
+            "Választási listák: ?help grm spec; ?help grm prof. Main részletei: ?help grm main. Mezők együtt: ?help grm profile.",
+            "Minden módosítást officer hagy jóvá. A súgó és az üres parancs nem küld kérelmet."
+          ],
+          "main": [
+            "GRM - Main/alt",
+            "A karaktered mainhez kapcsolása: ?grm main MainNeve. A MainNeve helyére a fő karaktered nevét írd.",
+            "Kapcsolat bontása: ?grm main none.",
+            "A DKP-bank külön adat: ?dkp link MainNeve.",
+            "Eredmény: officer-jóváhagyásra váró kérelem. A main legyen választható. Guilden kívüli küldő kérését a fogadónak külön engedélyeznie kell."
+          ],
+          "profile": [
+            "GRM - profil",
+            "Együttes példa: ?grm profile (Eng, JC)",
+            "Külön mezők: ?grm gs 6400; ?grm prof Eng JC",
+            "A spec és GS között szóköz vagy vessző is lehet. A kihagyott mező megmarad. Rövid alak: ?profile ...",
+            "Kézi adat törlése: ?grm profile clear. A megfigyelt Talent, felszerelés és tanult szakmák megmaradnak.",
+            "Választások: ?help grm spec; ?help grm prof; ?help grm gs. Max. 2 Build, 2 szakma, 100 bemeneti bájt és 31 bájtos kanonikus Guild Note.",
+            "Eredmény: függő kérelem, azonnali note-változás nélkül. A kérelmet officer hagyja jóvá."
+          ],
+          "spec": [
+            "GRM - Teljes spec-lista, Classonként",
+            "Death Knight: BDK (Blood); FDK (Frost); UDK (Unholy)",
+            "Druid: Boomy (Balance); Feral (Feral Combat); Resto (Restoration); Cat (Feral Cat); Bear (Feral Bear)",
+            "Hunter: BM (Beast Mastery); MM (Marksmanship); SV (Survival)",
+            "Mage: Arc (Arcane); Fire; Frost",
+            "Paladin: Holy; Prot (Protection); Ret (Retribution)",
+            "Priest: Disc (Discipline); Holy; SH (Shadow)",
+            "Rogue: Assa (Assassination); Combat; Sub (Subtlety)",
+            "Shaman: Ele (Elemental); Enha (Enhancement); Resto (Restoration)",
+            "Warlock: Affli (Affliction); Demo (Demonology); Destro (Destruction)",
+            "Warrior: Arms; Fury; Prot (Protection)",
+            "Saját karaktered részletei: ?help grm spec. Másik Class: ?help grm spec warrior.",
+            "Spec beküldése: ?grm spec Fury (Warrior-példa). A saját Classodhoz érvényes specet használd."
+          ],
+          "prof": [
+            "GRM - Szakmák",
+            "Választható értékek (rövidítés = szakma):",
+            "Alch = Alchemy",
+            "BS = Blacksmithing",
+            "Ench = Enchanting",
+            "Eng = Engineering",
+            "Herb = Herbalism",
+            "Insc = Inscription",
+            "JC = Jewelcrafting",
+            "LW = Leatherworking",
+            "Mine = Mining",
+            "Skin = Skinning",
+            "Tail = Tailoring",
+            "Beküldés: ?grm prof Eng JC. Teljes névvel is lehet: ?grm prof Engineering Jewelcrafting.",
+            "Legfeljebb két különböző szakma. Egy érték törli a második kézi szakmahelyet. A tanult szakmák nem változnak; a kérelmet officer hagyja jóvá."
+          ],
+          "gs": [
+            "GRM - GS (GearScore)",
+            "Csak GS beküldése: ?grm gs 6400. Engedett: 1000-9999; a 6.4k is 6400.",
+            "Két Build: ?grm gs 6400/5800. Az első érték a Build 1-hez, a második a Build 2-höz tartozik.",
+            "Speccel együtt: ?help grm profile",
+            "Tizedespontot használj. A GLS és az iLvl más érték; ez a parancs csak GS-t fogad. A kézi adat jóváhagyásra vár."
+          ],
+          "examples": [
+            "GRM - Példák a saját karakteredhez",
+            "?grm profile (Eng, JC)",
+            "Szakmapár: ?grm prof Eng JC",
+            "GS: ?grm gs 6400. Kézi adat törlése: ?profile clear.",
+            "Minden parancs külön whisper, a küldő karakterről. A saját Classod specjét használd. Kérések között várj öt másodpercet; a módosítást officer hagyja jóvá."
+          ],
+          "requests": [
+            "GRM - Kérelmek eredménye",
+            "Beérkezett/pending: officer-jóváhagyásra vár. A profil, main/alt-kapcsolat és Guild Note még nem változott.",
+            "Applying/writing: végrehajtásra vagy natív note-visszaolvasásra vár.",
+            "Approved/rejected: végső döntés. Failed/review: a kezelő officer segít. Officer-felület: /grm requests.",
+            "Az ismétlés egyetlen kérelem marad. Alkalmazás előtt ellenőrzik a natív jogot, az igazolt Classt és az aktuális note-ot. Az elküldött whisper nem szerveres kézbesítési igazolás."
+          ],
+          "spec deathknight": [
+            "GRM - Death Knight spec",
+            "Választható értékek:",
+            "  BDK (Blood)",
+            "  FDK (Frost)",
+            "  UDK (Unholy)",
+            "Csak spec beküldése: ?grm spec UDK",
+            "Spec + GS beküldése: ?grm profile UDK 6400",
+            "Két Build: ?grm profile BDK/FDK 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec druid": [
+            "GRM - Druid spec",
+            "Választható értékek:",
+            "  Boomy (Balance)",
+            "  Feral (Feral Combat)",
+            "  Resto (Restoration)",
+            "  Cat (Feral Cat)",
+            "  Bear (Feral Bear)",
+            "Csak spec beküldése: ?grm spec Boomy",
+            "Spec + GS beküldése: ?grm profile Boomy 6400",
+            "Két Build: ?grm profile Boomy/Feral 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá.",
+            "A Feral az általános Talent-fa; a Cat és Bear kifejezetten szerepet választ."
+          ],
+          "spec hunter": [
+            "GRM - Hunter spec",
+            "Választható értékek:",
+            "  BM (Beast Mastery)",
+            "  MM (Marksmanship)",
+            "  SV (Survival)",
+            "Csak spec beküldése: ?grm spec MM",
+            "Spec + GS beküldése: ?grm profile MM 6400",
+            "Két Build: ?grm profile BM/MM 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec mage": [
+            "GRM - Mage spec",
+            "Választható értékek:",
+            "  Arc (Arcane)",
+            "  Fire",
+            "  Frost",
+            "Csak spec beküldése: ?grm spec Fire",
+            "Spec + GS beküldése: ?grm profile Fire 6400",
+            "Két Build: ?grm profile Arc/Fire 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec paladin": [
+            "GRM - Paladin spec",
+            "Választható értékek:",
+            "  Holy",
+            "  Prot (Protection)",
+            "  Ret (Retribution)",
+            "Csak spec beküldése: ?grm spec Ret",
+            "Spec + GS beküldése: ?grm profile Ret 6400",
+            "Két Build: ?grm profile Holy/Prot 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec priest": [
+            "GRM - Priest spec",
+            "Választható értékek:",
+            "  Disc (Discipline)",
+            "  Holy",
+            "  SH (Shadow)",
+            "Csak spec beküldése: ?grm spec Disc",
+            "Spec + GS beküldése: ?grm profile Disc 6400",
+            "Két Build: ?grm profile Disc/Holy 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec rogue": [
+            "GRM - Rogue spec",
+            "Választható értékek:",
+            "  Assa (Assassination)",
+            "  Combat",
+            "  Sub (Subtlety)",
+            "Csak spec beküldése: ?grm spec Combat",
+            "Spec + GS beküldése: ?grm profile Combat 6400",
+            "Két Build: ?grm profile Assa/Combat 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec shaman": [
+            "GRM - Shaman spec",
+            "Választható értékek:",
+            "  Ele (Elemental)",
+            "  Enha (Enhancement)",
+            "  Resto (Restoration)",
+            "Csak spec beküldése: ?grm spec Enha",
+            "Spec + GS beküldése: ?grm profile Enha 6400",
+            "Két Build: ?grm profile Ele/Enha 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec warlock": [
+            "GRM - Warlock spec",
+            "Választható értékek:",
+            "  Affli (Affliction)",
+            "  Demo (Demonology)",
+            "  Destro (Destruction)",
+            "Csak spec beküldése: ?grm spec Affli",
+            "Spec + GS beküldése: ?grm profile Affli 6400",
+            "Két Build: ?grm profile Affli/Demo 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ],
+          "spec warrior": [
+            "GRM - Warrior spec",
+            "Választható értékek:",
+            "  Arms",
+            "  Fury",
+            "  Prot (Protection)",
+            "Csak spec beküldése: ?grm spec Fury",
+            "Spec + GS beküldése: ?grm profile Fury 6400",
+            "Két Build: ?grm profile Arms/Fury 6400/5800",
+            "A Build 1/2 Talent-csoporthely, nem MS/OS. A beküldött kérelmet officer hagyja jóvá."
+          ]
+        }
+      },
+      "helpMode": "stream",
+      "topicAliases": {
+        "specs": "spec",
+        "professions": "prof",
+        "profession": "prof",
+        "fields": "profile"
+      },
+      "classAliases": {
+        "dk": "deathknight",
+        "deathknight": "deathknight",
+        "druid": "druid",
+        "hunter": "hunter",
+        "mage": "mage",
+        "paladin": "paladin",
+        "priest": "priest",
+        "rogue": "rogue",
+        "shaman": "shaman",
+        "warlock": "warlock",
+        "warrior": "warrior"
+      }
+    },
+    "dkp": {
+      "module": "DKP",
+      "title": {
+        "huHU": "DKP-egyenleg és bank",
+        "enUS": "DKP balance and bank"
+      },
+      "topics": [
+        "balance",
+        "link",
+        "requests"
+      ],
+      "catalogueTopics": [
+        "balance",
+        "link",
+        "requests"
+      ],
+      "locales": {
+        "enUS": {
+          "": [
+            "?dkp - your net/gross balance and DKP bank.",
+            "?dkp CharacterName - another character's balance.",
+            "?dkp link MainName - bank link request; officer approval required."
+          ],
+          "balance": [
+            "?dkp - your net/gross balance and DKP bank.",
+            "?dkp CharacterName - another character's balance.",
+            "?dkp link MainName - bank link request; officer approval required."
+          ],
+          "link": [
+            "?dkp link MainName - bank link request; officer approval required.",
+            "GRM main/alt and DKP-bank are different. This command requests a bank link; it does not merge balances or approve itself.",
+            "Pending waits for approval; writing waits for native Officer Note acknowledgement. Approved/rejected is the final result. Identity changes or financial work can block approval.",
+            "Wait five seconds between DKP requests. A duplicate stays one request. The operator checks native rights and current bank data again before applying it."
+          ],
+          "requests": [
+            "?dkp link MainName - bank link request; officer approval required.",
+            "GRM main/alt and DKP-bank are different. This command requests a bank link; it does not merge balances or approve itself.",
+            "Pending waits for approval; writing waits for native Officer Note acknowledgement. Approved/rejected is the final result. Identity changes or financial work can block approval.",
+            "Wait five seconds between DKP requests. A duplicate stays one request. The operator checks native rights and current bank data again before applying it."
+          ]
+        },
+        "huHU": {
+          "": [
+            "?dkp - saját nettó/bruttó egyenleg és DKP-bank.",
+            "?dkp Karakternév - másik karakter egyenlege.",
+            "?dkp link Mainnév - DKP-bankkérelem; officer jóváhagyása szükséges."
+          ],
+          "balance": [
+            "?dkp - saját nettó/bruttó egyenleg és DKP-bank.",
+            "?dkp Karakternév - másik karakter egyenlege.",
+            "?dkp link Mainnév - DKP-bankkérelem; officer jóváhagyása szükséges."
+          ],
+          "link": [
+            "?dkp link Mainnév - DKP-bankkérelem; officer jóváhagyása szükséges.",
+            "A GRM main/alt és a DKP-bank külön kapcsolat. Ez a parancs bankkapcsolást kér; nem von össze egyenlegeket és nem hagyja jóvá magát.",
+            "A pending jóváhagyásra, a writing natív Officer Note-visszaigazolásra vár. Az approved/rejected a végső eredmény. Identitásváltozás vagy pénzügyi művelet megállíthatja a jóváhagyást.",
+            "DKP-kérések között várj öt másodpercet. Az ismétlés egyetlen kérelem marad. Alkalmazás előtt a kezelő újra ellenőrzi a natív jogokat és az aktuális bankadatot."
+          ],
+          "requests": [
+            "?dkp link Mainnév - DKP-bankkérelem; officer jóváhagyása szükséges.",
+            "A GRM main/alt és a DKP-bank külön kapcsolat. Ez a parancs bankkapcsolást kér; nem von össze egyenlegeket és nem hagyja jóvá magát.",
+            "A pending jóváhagyásra, a writing natív Officer Note-visszaigazolásra vár. Az approved/rejected a végső eredmény. Identitásváltozás vagy pénzügyi művelet megállíthatja a jóváhagyást.",
+            "DKP-kérések között várj öt másodpercet. Az ismétlés egyetlen kérelem marad. Alkalmazás előtt a kezelő újra ellenőrzi a natív jogokat és az aktuális bankadatot."
+          ]
+        }
+      }
+    },
+    "invite": {
+      "module": "MRC",
+      "title": {
+        "huHU": "Meghívás",
+        "enUS": "Raid invitation"
+      },
+      "topics": [
+        "conditions",
+        "states"
+      ],
+      "catalogueTopics": [
+        "conditions",
+        "states"
+      ],
+      "locales": {
+        "enUS": {
+          "": [
+            "The organizer chooses the exact invitation word (default +). Ask them for the current word; sending it works only while AutoInvite is running.",
+            "The organizer must start AutoInvite in MRC. No stopped request is saved for later.",
+            "?help invite conditions | ?help invite states"
+          ],
+          "conditions": [
+            "The organizer starts AutoInvite in MRC. The exact invitation word, enabled whisper channel, allowed guild rank/friends/audience and minimum level are checked.",
+            "An active Premade accepts its selected characters only. Native invite rights, combat, group membership and free raid places are checked again before sending.",
+            "A custom word is private unless the organizer explicitly shares it with eligible requesters. Help does not start AutoInvite or queue an invitation."
+          ],
+          "states": [
+            "Waiting for guild data is temporary; the current request has a bounded wait. Full means waiting for a raid place; invited means a native invitation was sent, not that the player joined.",
+            "Joined is observed membership. Cancelled, rejected or unconfirmed needs the organizer. Stopping AutoInvite cancels unsent work; it is not replayed after restart."
+          ]
+        },
+        "huHU": {
+          "": [
+            "A pontos meghívási szót a szervező állítja be (alapérték: +). Tőle kérd az aktuális szót; csak működő AutoInvite mellett indít meghívást.",
+            "Az AutoInvite-ot a szervezőnek kell indítania az MRC-ben. Leállított állapotban a kérés nem marad későbbre.",
+            "?help invite conditions | ?help invite states"
+          ],
+          "conditions": [
+            "Az AutoInvite-ot a szervező indítja az MRC-ben. A pontos meghívási szó, az engedélyezett whispercsatorna, guildrang/barátok/kérdezők és minimum szint ellenőrzött.",
+            "Az aktív Premade csak a kiválasztott karaktereit fogadja. Küldés előtt újra ellenőrzi a natív meghívási jogot, combatot, csoporttagságot és szabad raidhelyet.",
+            "Az egyedi szó privát, amíg a szervező kifejezetten meg nem osztja az engedett kérdezőkkel. A súgó nem indít AutoInvite-ot és nem tesz meghívást sorba."
+          ],
+          "states": [
+            "A guildadatra várás átmeneti; az aktuális kérés csak korlátozott ideig vár. A full szabad raidhelyre várást jelent; az invited elküldött natív meghívás, nem csatlakozás.",
+            "A joined megfigyelt csoporttagság. Cancelled, rejected vagy unconfirmed esetén a szervező segít. Az AutoInvite leállítása törli az el nem küldött munkát; újraindításkor nem ismétli meg."
+          ]
+        }
+      }
+    },
+    "dbm": {
+      "module": "DBM",
+      "title": {
+        "huHU": "Bossstátusz",
+        "enUS": "Boss status"
+      },
+      "topics": [
+        "conditions"
+      ],
+      "catalogueTopics": [
+        "conditions"
+      ],
+      "locales": {
+        "enUS": {
+          "": [
+            "status - DBM boss status during an active boss fight.",
+            "DBM checks the sender and its AutoRespond setting; the raid leader can disable status whispers."
+          ],
+          "conditions": [
+            "status - DBM boss status during an active boss fight.",
+            "DBM checks the sender and its AutoRespond setting; the raid leader can disable status whispers."
+          ]
+        },
+        "huHU": {
+          "": [
+            "status - DBM bossstátusz aktív bossfight közben.",
+            "A DBM ellenőrzi a küldőt és az AutoRespond beállítást; az RL tilthatja a status whispert."
+          ],
+          "conditions": [
+            "status - DBM bossstátusz aktív bossfight közben.",
+            "A DBM ellenőrzi a küldőt és az AutoRespond beállítást; az RL tilthatja a status whispert."
+          ]
+        }
+      },
+      "topicAliases": {
+        "status": "conditions"
+      }
+    },
+    "cell": {
+      "module": "Cell",
+      "title": {
+        "huHU": "Spell Request",
+        "enUS": "Spell Request"
+      },
+      "topics": [
+        "conditions"
+      ],
+      "catalogueTopics": [
+        "conditions"
+      ],
+      "locales": {
+        "enUS": {
+          "": [
+            "Cell Spell Request keywords are configured by the receiver. Ask them for the words; conditions: ?help cell conditions."
+          ],
+          "conditions": [
+            "Cell shows a Spell Request on an available group unit; it does not cast the Spell.",
+            "Native settings can require a known Spell, a free Cooldown and absence of the requested Buff. A Cooldown reply is not a cast confirmation.",
+            "Keywords are case-insensitive Lua patterns. The original Cell sender, visible-unit and request conditions still apply."
+          ],
+          "spells": [
+            "Cell Spell Request keywords are configured by the receiver. Ask them for the words; conditions: ?help cell conditions."
+          ]
+        },
+        "huHU": {
+          "": [
+            "A Cell Spell Request kulcsszavait a fogadó állítja be. Tőle kérd az aktuális szavakat; feltételek: ?help cell conditions."
+          ],
+          "conditions": [
+            "A Cell elérhető csoporttagon jeleníti meg a Spell Requestet; nem castolja a Spellt.",
+            "A natív beállítás előírhat ismert Spellt, szabad Cooldownt és a kért Buff hiányát. A Cooldown-válasz nem cast-visszaigazolás.",
+            "A kulcsszavak kis- és nagybetűtől független Lua-minták. A Cell eredeti küldő-, látható-unit- és kérési feltételei érvényesek."
+          ],
+          "spells": [
+            "A Cell Spell Request kulcsszavait a fogadó állítja be. Tőle kérd az aktuális szavakat; feltételek: ?help cell conditions."
+          ]
+        }
+      }
+    }
+  },
+  "reviewedSources": {
+    "grm": {
+      "file": "WhisperProvider.lua",
+      "sha256": "238f951c0e8ac48b10c2ac9b7342650e8e12ba86b5e0196e627f75c97d534dc7"
+    },
+    "dkp": {
+      "file": "WhisperProvider.lua",
+      "sha256": "849709e4dedf85c81c6c706afe0be39764753d45ed1b3c454c6c461022ae8348"
+    },
+    "invite": {
+      "file": "WhisperProvider.lua",
+      "sha256": "3b00dd55129c308c4e1949403b20b8c25ee41dec7ef75277accc6e28ce004914"
+    }
+  }
+}

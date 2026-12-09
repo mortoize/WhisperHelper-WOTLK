@@ -1,3 +1,3 @@
 # 相容性和隱私
 
-更新 GuildDKP, GRM 和 MRC 組合並重新啟動整個客戶端。嵌入式電動機在不使用此配置附加件的情況下也能工作。舊的本地處理器不能被庫單獨禁用。 DKP 保留平衡答覆格式。 DBM 和 Cell 是隻讀的幫助介面卡;它們遵守自己的規則。沒有儲存私人聊天記錄。
+Compatibility is based on provider ABI1 and optional capabilities, not equal addon RC labels. Each product can be updated independently. The selected embedded LibStub minor supplies one shared listener; restart the entire client after installing new addon files. Helper is optional; GRM, GuildDKP and MRC retain their own storage, permissions and native actions. No private whisper transcript is saved.

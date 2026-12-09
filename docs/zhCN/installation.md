@@ -7,6 +7,7 @@
 插件文件夹:
 
 - `Mortoizes_WhisperHelper`
+- `Mortoizes_WhisperHelper_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主存储变量:莫托伊泽斯WhisperHelperDB. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 
