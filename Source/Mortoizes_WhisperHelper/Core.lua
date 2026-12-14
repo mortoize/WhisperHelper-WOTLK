@@ -1,5 +1,5 @@
 local ADDON=...
-local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.1"}
+local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.2-RC1"}
 MortoizesWhisperHelper=H
 H.E=ElvUI and ElvUI[1]
 H.W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)

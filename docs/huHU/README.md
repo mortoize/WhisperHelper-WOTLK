@@ -1,6 +1,6 @@
 # Mortoizes_WhisperHelper — Magyar
 
-> A `0.2.1` verzió dokumentációja (stabil kiadás).
+> Documentation for version `0.2.2-RC1` (RC prerelease).
 
 - [Telepítés és frissítés](installation.md)
 - [Kezdés](chapter-1.md)

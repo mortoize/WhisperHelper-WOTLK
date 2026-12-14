@@ -1,6 +1,6 @@
 # Mortoizes_WhisperHelper
 
-> Documentation for version `0.2.1` (stable release).
+> Documentation for version `0.2.2-RC1` (RC prerelease).
 
 ## Support development
 

@@ -1,6 +1,6 @@
 # Mortoizes_WhisperHelper — 繁體中文
 
-> 版本 `0.2.1` 文件（穩定版本）。
+> Documentation for version `0.2.2-RC1` (RC prerelease).
 
 - [安裝和更新](installation.md)
 - [開始](chapter-1.md)
