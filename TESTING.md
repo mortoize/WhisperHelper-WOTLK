@@ -40,3 +40,5 @@ Whisper clarity/rights regression: `python -B -X utf8 Development/test_whisper_c
 
 
 Whisper clarity/rights regression: `python -B -X utf8 Development/test_whisper_stream.py`; real Lua5.1, actual request owner, readable first pages and precise denial boundaries. Root help lists up to five modules. Structured requested topics may stream a complete labelled batch of up to sixteen messages; legacy explicit pages retain their previous paging.
+
+Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.

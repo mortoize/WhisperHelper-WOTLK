@@ -238,6 +238,15 @@
     ],
     [
       "Development/test_whisper_stream.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
     ]
   ],
   "ci_dependencies": [

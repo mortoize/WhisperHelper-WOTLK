@@ -181,3 +181,7 @@
 !/Development/test_whisper_clarity.py
 
 !/Development/test_whisper_stream.py
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py
