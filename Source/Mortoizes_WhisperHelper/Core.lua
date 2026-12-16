@@ -1,5 +1,5 @@
 local ADDON=...
-local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.2-RC1"}
+local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.3-RC1"}
 MortoizesWhisperHelper=H
 H.E=ElvUI and ElvUI[1]
 H.W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)
@@ -37,7 +37,7 @@ function H:Open(page)
     self:InstallOptions()
     local E=self.E
     local dialog=E.Libs and E.Libs.AceConfigDialog
-    if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:ToggleOptionsUI() end
+    if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:MortoizeOpenOptions() end
     self:InstallOptions();dialog=E.Libs and E.Libs.AceConfigDialog
     if dialog and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesWhisperHelper",page or "catalogue") end
 end

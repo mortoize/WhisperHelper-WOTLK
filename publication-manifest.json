@@ -10,6 +10,7 @@
     ".github/workflows/release.yml",
     ".gitignore",
     "CHANGELOG.md",
+    "COMPATIBILITY.md",
     "CONTRIBUTING.md",
     "Development/Fixtures/LibStub.lua",
     "Development/Fixtures/libmortoizewhisper_v1.lua",
@@ -24,6 +25,7 @@
     "Development/integration_contracts.py",
     "Development/lazy_localization.py",
     "Development/localization.py",
+    "Development/lua_compat.py",
     "Development/publication.py",
     "Development/publish_release.py",
     "Development/regression.py",
@@ -33,6 +35,7 @@
     "Development/test_lazy_documentation.py",
     "Development/test_locale_preview.py",
     "Development/test_localization.py",
+    "Development/test_lua_compat.py",
     "Development/test_native_guild_query.py",
     "Development/test_publication.py",
     "Development/test_release_integration_gate.py",
@@ -177,7 +180,6 @@
     "publication-manifest.json",
     "release-manifest.json",
     "requirements-ci.txt",
-    "Development/lua_compat.py",
-    "Development/test_lua_compat.py"
+    "Development/elvui7_gate.py"
   ]
 }

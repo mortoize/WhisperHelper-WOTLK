@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local H=MortoizesWhisperHelper
 local inputs=setmetatable({},{__mode="k"})
 local leases=setmetatable({},{__mode="k"})
@@ -23,7 +28,7 @@ function H:Widgets()
     local gui=LibStub("AceGUI-3.0",true);if not gui then return end
     if not gui:GetWidgetVersion("MWHInput") then
         gui:RegisterWidgetType("MWHInput",function()
-            local w=gui:Create("EditBox");w.type="MWHInput"
+            local w=gui:Create(MortoizeNativeWidget(gui,"EditBox"));w.type="MWHInput"
             local r={};inputs[w.editbox]=r
             local acquire,release,disabled=w.OnAcquire,w.OnRelease,w.SetDisabled
             local function style()
