@@ -1,5 +1,14 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local ADDON=...
-local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.3-RC1"}
+local H={name=ADDON or "Mortoizes_WhisperHelper",version="0.2.4-RC1"}
 MortoizesWhisperHelper=H
 H.E=ElvUI and ElvUI[1]
 H.W=type(LibStub)=="table" and LibStub.GetLibrary and LibStub:GetLibrary("LibMortoizeWhisper-1.0",true)
@@ -39,7 +48,7 @@ function H:Open(page)
     local dialog=E.Libs and E.Libs.AceConfigDialog
     if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:MortoizeOpenOptions() end
     self:InstallOptions();dialog=E.Libs and E.Libs.AceConfigDialog
-    if dialog and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesWhisperHelper",page or "catalogue") end
+    if dialog and dialog.SelectGroup then MortoizeSelectGroup(dialog, "ElvUI","mortoizesWhisperHelper",page or "catalogue") end
 end
 function H:Catalogue()
     local text={}

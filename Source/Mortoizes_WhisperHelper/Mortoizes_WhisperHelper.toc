@@ -3,7 +3,7 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dWhisperHelper|r
 ## Notes: Shared whisper command catalogue, help and local preview for original WotLK.
 ## Author: Mortoize
-## Version: 0.2.3-RC1
+## Version: 0.2.4-RC1
 ## Dependencies: ElvUI
 ## OptionalDeps: DBM-Core, Cell
 ## SavedVariablesPerCharacter: MortoizesWhisperHelperDB, MortoizeLocale_Mortoizes_WhisperHelper
